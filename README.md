@@ -53,17 +53,17 @@ Macro-F1   : 0.7200
 
 ## 环境变量（start.sh）
 
-| 变量 | 默认值 | 说明 |
-|------|--------|------|
-| `MODEL_PATH` | `models/finetune_diff.bin` | 检查点 |
-| `VOCAB_PATH` | `models/encryptd_vocab.txt` | 词表 |
-| `CONFIG_PATH` | `models/bert_diff_noise_config.json` | 模型结构配置 |
-| `LABELS_NUM` | `10` | 类别数 |
-| `ENCODER` | `diff_transformer` | 编码器 |
-| `SEQ_LENGTH` | `128` | 序列长度 |
-| `CUDA_VISIBLE_DEVICES` | `1` | 使用的 GPU（无 GPU 也会自动回落到 CPU） |
-| `PORT` | `8002` | 监听端口 |
-| `PYTHON` | `/root/anaconda3/envs/ET-BERT/bin/python3` | Python 解释器 |
+| 变量                     | 默认值                                       | 说明                                    |
+| ------------------------ | -------------------------------------------- | --------------------------------------- |
+| `MODEL_PATH`           | `models/finetune_diff.bin`                 | 检查点                                  |
+| `VOCAB_PATH`           | `models/encryptd_vocab.txt`                | 词表                                    |
+| `CONFIG_PATH`          | `models/bert_diff_noise_config.json`       | 模型结构配置                            |
+| `LABELS_NUM`           | `10`                                       | 类别数                                  |
+| `ENCODER`              | `diff_transformer`                         | 编码器                                  |
+| `SEQ_LENGTH`           | `128`                                      | 序列长度                                |
+| `CUDA_VISIBLE_DEVICES` | `1`                                        | 使用的 GPU（无 GPU 也会自动回落到 CPU） |
+| `PORT`                 | `8002`                                     | 监听端口                                |
+| `PYTHON`               | `/root/anaconda3/envs/ET-BERT/bin/python3` | Python 解释器                           |
 
 ## HTTP 接口
 
@@ -106,17 +106,17 @@ Macro-F1   : 0.7200
 
 上传 `.pcap` / `.pcapng`，逐包返回预测结果。查询参数 `header_len` 控制每个包去掉多少字节协议头：
 
-| 输入类型 | `header_len` |
-|----------|--------------|
-| 原始抓包（以太网 + IP + TCP/UDP） | `60`（默认） |
-| 已由 `remove_headers_industrial.py` 去头的 splitcap 文件 | `0` |
+| 输入类型                                                   | `header_len` |
+| ---------------------------------------------------------- | -------------- |
+| 原始抓包（以太网 + IP + TCP/UDP）                          | `60`（默认） |
+| 已由 `remove_headers_industrial.py` 去头的 splitcap 文件 | `0`          |
 
 ```bash
 curl -X POST "http://127.0.0.1:8002/predict/pcap?header_len=60" \
      -F "file=@/path/to/capture.pcap"
 ```
 
-## 预处理说明（重要）
+## 预处理说明
 
 模型训练数据的 `text_a` 生成方式：
 
@@ -130,18 +130,18 @@ curl -X POST "http://127.0.0.1:8002/predict/pcap?header_len=60" \
 
 ## 标签映射
 
-| label | 协议 |
-|-------|------|
-| 0 | CIP PCCC |
-| 1 | Delta |
-| 2 | DNP3 |
-| 3 | Hollysys |
-| 4 | Modbus |
-| 5 | MQTT |
-| 6 | OPC UA |
-| 7 | S7comm |
-| 8 | S7comm_plus |
-| 9 | EtherCAT |
+| label | 协议        |
+| ----- | ----------- |
+| 0     | CIP PCCC    |
+| 1     | Delta       |
+| 2     | DNP3        |
+| 3     | Hollysys    |
+| 4     | Modbus      |
+| 5     | MQTT        |
+| 6     | OPC UA      |
+| 7     | S7comm      |
+| 8     | S7comm_plus |
+| 9     | EtherCAT    |
 
 ## PCAP 目录测试
 
@@ -181,13 +181,13 @@ otbert_service/
 
 模型推理还依赖下列文件，**它们不在本仓库中**，需要从主项目/发布页额外获取并放到指定位置：
 
-| 需要的文件 | 放置位置 | 说明 |
-|------------|----------|------|
-| `uer/`（整个目录） | `<工作目录>/uer/` | UER 框架代码，118 个文件 |
-| `fine-tuning/run_classifier.py` | `<工作目录>/fine-tuning/run_classifier.py` | 提供 `Classifier` 类 |
-| `finetune_diff.bin`（约 504 MB） | `<工作目录>/models/finetune_diff.bin` | OT-BERT 检查点，需单独下载 |
-| `encryptd_vocab.txt`（约 294 KB） | `<工作目录>/models/encryptd_vocab.txt` | wordpiece 词表 |
-| `bert_diff_noise_config.json` | `<工作目录>/models/bert_diff_noise_config.json` | 模型结构配置 |
+| 需要的文件                          | 放置位置                                          | 说明                       |
+| ----------------------------------- | ------------------------------------------------- | -------------------------- |
+| `uer/`（整个目录）                | `<工作目录>/uer/`                               | UER 框架代码，118 个文件   |
+| `fine-tuning/run_classifier.py`   | `<工作目录>/fine-tuning/run_classifier.py`      | 提供 `Classifier` 类     |
+| `finetune_diff.bin`（约 504 MB）  | `<工作目录>/models/finetune_diff.bin`           | OT-BERT 检查点，需单独下载 |
+| `encryptd_vocab.txt`（约 294 KB） | `<工作目录>/models/encryptd_vocab.txt`          | wordpiece 词表             |
+| `bert_diff_noise_config.json`     | `<工作目录>/models/bert_diff_noise_config.json` | 模型结构配置               |
 
 推荐的工作目录布局：
 
