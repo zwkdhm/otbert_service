@@ -2,9 +2,7 @@
 # OT-BERT 工业协议分类服务，默认监听 8002
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
-
-cd "$PROJECT_DIR"
+cd "$SCRIPT_DIR"
 
 export MODEL_PATH="${MODEL_PATH:-models/finetune_diff.bin}"
 export VOCAB_PATH="${VOCAB_PATH:-models/encryptd_vocab.txt}"
@@ -15,7 +13,7 @@ export EMBEDDING="${EMBEDDING:-word_pos_seg}"
 export SEQ_LENGTH="${SEQ_LENGTH:-128}"
 export TOKENIZER="${TOKENIZER:-bert}"
 
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-1}"
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 
 HOST="${HOST:-0.0.0.0}"
 PORT="${PORT:-8002}"
@@ -31,6 +29,6 @@ echo " Listen:   http://$HOST:$PORT"
 echo " Docs:     http://$HOST:$PORT/docs"
 echo "============================================="
 
-PYTHON="${PYTHON:-/root/anaconda3/envs/ET-BERT/bin/python3}"
+PYTHON="${PYTHON:-python3}"
 
-exec "$PYTHON" -m uvicorn otbert_service.app:app --host "$HOST" --port "$PORT" --timeout-keep-alive 300
+exec "$PYTHON" -m uvicorn app:app --host "$HOST" --port "$PORT" --timeout-keep-alive 300

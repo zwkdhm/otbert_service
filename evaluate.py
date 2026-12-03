@@ -204,7 +204,7 @@ def run_pcap(args):
 def main():
     parser = argparse.ArgumentParser(description="OT-BERT 推理服务测试")
     parser.add_argument("--mode", choices=["tsv", "pcap"], default="tsv")
-    parser.add_argument("--dataset", default="otbert_service/test_samples/test_samples.tsv")
+    parser.add_argument("--dataset", default="test_samples/test_samples.tsv")
     parser.add_argument("--pcap-dir", default="datasets/industrial_data/packet/splitcap")
     parser.add_argument("--header-len", type=int, default=60,
                         help="已去头的 PCAP 用 0")

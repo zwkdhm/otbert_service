@@ -3,4 +3,9 @@ uvicorn[standard]
 python-multipart
 scapy
 torch
+numpy
+tqdm
+packaging
+six
+triton
 requests

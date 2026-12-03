@@ -13,9 +13,9 @@ import torch.nn as nn
 from fastapi import FastAPI, UploadFile, File, HTTPException, Query
 from pydantic import BaseModel
 
-# 复用仓库根目录下的 uer/ 和 fine-tuning/
+# uer/ 和 fine-tuning/ 已随本仓库提供
 SERVICE_DIR = os.path.dirname(os.path.abspath(__file__))
-BASE_DIR = os.path.abspath(os.path.join(SERVICE_DIR, ".."))
+BASE_DIR = SERVICE_DIR
 sys.path.insert(0, BASE_DIR)
 sys.path.insert(0, os.path.join(BASE_DIR, "fine-tuning"))
 
